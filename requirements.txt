@@ -1,0 +1,9 @@
+torch>=2.0
+diffusers>=0.25
+transformers
+accelerate
+open_clip_torch
+Pillow
+pyyaml
+tqdm
+pandas

@@ -1,0 +1,15 @@
+model:
+  name: "CompVis/stable-diffusion-v1-4"
+  scheduler: "DDIM"
+  num_inference_steps: 50
+  guidance_scale: 7.5
+  dtype: "float16"
+
+evaluation:
+  sscd_checkpoint: "sscd_disc_large.torchscript.pt"
+  sscd_url: "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_large.torchscript.pt"
+  clip_model: "ViT-G-14"
+  clip_pretrained: "laion2b_s12b_b42k"
+  attack_success_threshold: 0.5    # SSCD similarity threshold for memorization
+
+seeds: [42, 123, 456, 789]
