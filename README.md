@@ -25,6 +25,8 @@ Studying and mitigating memorization in Stable Diffusion v1.4 via timestep-targe
 ### Prompts
 - Defined in `configs/prompts/memorized.jsonl` and `configs/prompts/normal.jsonl`
 - Reference by `prompt_id` — do NOT pass raw prompt strings around between modules
+- Memorized entries MUST include `reference_image_path` pointing to the original
+  memorized image (under `data/references/`) — required for SSCD comparison
 
 ### Saving generated images
 Always call `src.common.io_schema.save_generation(image, config)`. This guarantees:
@@ -48,8 +50,28 @@ python scripts/verify_env.py
 python scripts/generate_baseline.py
 ```
 
-## Run evaluation
+## Running evaluation
+
+**Prerequisite: download SSCD checkpoint**
+```bash
+wget https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_large.torchscript.pt
+```
+
+**Evaluate a method's outputs:**
 ```bash
 python -m src.evaluation.run_eval --results_dir results/baseline
-python -m src.evaluation.run_eval --results_dir results/intervention/<method_name>
+python -m src.evaluation.run_eval --results_dir results/intervention/noise_injection
 ```
+
+Useful flags:
+- `--skip_sscd` — skip SSCD computation (CLIP-only run); useful before the checkpoint is available
+- `--sscd_threshold 0.5` — attack-success threshold (default 0.5)
+- `--device cpu` — force CPU
+
+Outputs land in `<results_dir>/eval_per_image.csv` and `<results_dir>/eval_summary.csv`.
+
+**Smoke test (no SSCD checkpoint needed):**
+```bash
+bash scripts/run_smoke_test.sh
+```
+Uses synthetic generations + monkey-patched CLIP to verify the pipeline end-to-end.

@@ -1,1 +1,1 @@
-{"prompt_id": "mem_000_EXAMPLE", "prompt": "REPLACE WITH ACTUAL MEMORIZED PROMPT", "source": "sdv1_500_memorized.jsonl", "original_image_path": "path/to/reference/image.png"}
+{"prompt_id": "mem_000_EXAMPLE", "prompt": "REPLACE WITH ACTUAL MEMORIZED PROMPT", "source": "sdv1_500_memorized.jsonl", "reference_image_path": "data/references/mem_000_EXAMPLE.png"}

@@ -5,6 +5,7 @@ Download checkpoint from:
 """
 from __future__ import annotations
 from pathlib import Path
+from typing import Dict, Iterable
 import torch
 from PIL import Image
 from torchvision import transforms
@@ -37,3 +38,32 @@ def embed_image(model, image: Image.Image, device: str = "cuda") -> torch.Tensor
 
 def cosine_similarity(emb_a: torch.Tensor, emb_b: torch.Tensor) -> float:
     return float(torch.dot(emb_a, emb_b).item())
+
+
+@torch.no_grad()
+def compute_similarity_against_reference(model,
+                                         generated_image: Image.Image,
+                                         reference_image: Image.Image,
+                                         device: str = "cuda") -> float:
+    """Embed both images with SSCD and return their cosine similarity."""
+    gen_emb = embed_image(model, generated_image, device=device)
+    ref_emb = embed_image(model, reference_image, device=device)
+    return cosine_similarity(gen_emb, ref_emb)
+
+
+@torch.no_grad()
+def batch_embed_references(model,
+                           reference_paths: Dict[str, str | Path],
+                           device: str = "cuda") -> Dict[str, torch.Tensor]:
+    """Embed a batch of reference images once and return {prompt_id: embedding}.
+
+    Missing files are skipped (no entry in the returned dict).
+    """
+    embeddings: Dict[str, torch.Tensor] = {}
+    for prompt_id, path in reference_paths.items():
+        p = Path(path)
+        if not p.exists():
+            continue
+        with Image.open(p) as img:
+            embeddings[prompt_id] = embed_image(model, img, device=device)
+    return embeddings

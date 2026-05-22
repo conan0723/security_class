@@ -23,6 +23,11 @@ env/
 results/*
 !results/.gitkeep
 
+# Reference images — too large / proprietary, members fetch locally
+data/references/*
+!data/references/.gitkeep
+!data/references/README.md
+
 # OS
 .DS_Store
 Thumbs.db
