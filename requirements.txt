@@ -1,8 +1,9 @@
 torch>=2.0
-diffusers>=0.25
-transformers
+diffusers==0.18.2
+transformers==4.30.2
+huggingface_hub==0.16.4   # required by diffusers 0.18.2 (cached_download API)
 accelerate
-open_clip_torch
+open_clip_torch>=3.3,<4
 Pillow
 pyyaml
 tqdm
