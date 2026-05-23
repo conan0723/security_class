@@ -28,6 +28,9 @@ data/references/*
 !data/references/.gitkeep
 !data/references/README.md
 
+# Raw data from teammates (license/source unclear, keep out of repo)
+data/raw/
+
 # OS
 .DS_Store
 Thumbs.db
